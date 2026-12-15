@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Diario presente</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Figtree:wght@400;600&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#edf2ec;--card:#fafcf8;--ink:#22302a;--mute:#5f7266;--acc:#3f6f4e;--on:#fff;--line:#d3ddd2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=bosque]{--bg:#15221b;--card:#1e3126;--ink:#e4eede;--mute:#9bb3a0;--acc:#a3cc7e;--on:#12200f;--line:#2d4536;color-scheme:dark}
+:root[data-theme=atardecer]{--bg:#2a1838;--card:#3a2451;--ink:#fbeedd;--mute:#cdb2c8;--acc:#f4b942;--on:#2a1838;--line:#52386e;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#15221b;--card:#1e3126;--ink:#e4eede;--mute:#9bb3a0;--acc:#a3cc7e;--on:#12200f;--line:#2d4536;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+.app{max-width:520px;margin:0 auto;padding:16px 18px 96px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font:400 25px/1.1 "Young Serif",Georgia,serif;margin:0}
+.dots{display:flex;gap:8px}
+.dot{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);padding:0;cursor:pointer}
+.dot.on{border-color:var(--ink)}
+.chip{font-size:14px;color:var(--mute);margin:6px 0 0}
+.date{color:var(--mute);margin:22px 0 6px;text-transform:capitalize}
+.reto{font:400 29px/1.2 "Young Serif",Georgia,serif;margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.btn{display:block;width:100%;text-align:center;border:0;border-radius:14px;padding:14px;font:600 16px Figtree,system-ui,sans-serif;background:var(--acc);color:var(--on);cursor:pointer}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px dashed var(--mute)}
+.btn.sm{display:inline-block;width:auto;padding:10px 16px;font-size:15px}
+textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:12px;font:500 22px/1.3 Caveat,"Segoe Print",cursive;resize:vertical;margin:12px 0 6px}
+.chk{display:flex;gap:8px;align-items:center;margin:8px 0 14px;color:var(--mute)}
+.prev{margin-top:12px}
+.prev img,.big{width:100%;border-radius:14px;display:block;max-height:420px;object-fit:cover}
+.mute{color:var(--mute);font-size:14px;margin:6px 0 0}
+.nota{font:500 22px/1.3 Caveat,"Segoe Print",cursive;margin:12px 0 4px;white-space:pre-wrap}
+.two{display:flex;gap:10px}.two .btn{flex:1;padding:14px 8px}
+.card .btn.sm{margin-top:12px}.sheet>.btn{margin-top:12px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:14px;z-index:30;max-width:90%;text-align:center}
+.toast[hidden]{display:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card);padding:0;cursor:pointer}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile span{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;font-size:13px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6));text-align:left}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tab{flex:1;border:0;background:none;color:var(--mute);padding:14px 0;font:600 15px Figtree,system-ui,sans-serif;cursor:pointer}
+.tab.on{color:var(--acc)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.modal[hidden]{display:none}
+.sheet{background:var(--card);width:100%;max-width:520px;max-height:92%;overflow:auto;border-radius:22px 22px 0 0;padding:16px 18px calc(20px + env(safe-area-inset-bottom,0px))}
+.sheet h3{font:400 19px/1.25 "Young Serif",Georgia,serif;margin:12px 0 6px}
+.row{display:flex;gap:10px;margin-top:14px}
+.row .btn{flex:1}
+.warn{background:var(--card);border:1px solid var(--acc);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:14px}
+@media (prefers-reduced-motion:no-preference){.sheet{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:0}}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header><h1>Diario presente</h1><div class="dots" id="dots"></div></header>
+  <p class="chip" id="streak"></p>
+  <div id="warn"></div>
+  <main id="hoy"></main>
+  <main id="diario" hidden></main>
+</div>
+<nav><button class="tab" data-v="hoy">Hoy</button><button class="tab" data-v="diario">Mi diario</button></nav>
+<div class="toast" id="toast" hidden></div>
+<div class="modal" id="md" hidden><div class="sheet" id="sh"></div></div>
+<script>
+const CH=["Fotografía algo que te haga feliz.","Fotografía algo sin lo que no podrías vivir.","Fotografía algo que, si desapareciera, no extrañarías.","Fotografía una luz que te guste.","Fotografía algo que haces todos los días sin pensar.","Fotografía algo que lleve mucho tiempo ahí y nunca notaste.","Fotografía un rincón que te dé calma.","Fotografía algo que te recuerde a alguien.","Fotografía algo pequeño que casi nadie mira.","Fotografía algo que te inquiete un poco.","Fotografía algo que cambió desde que llegaste.","Fotografía tus manos haciendo algo.","Fotografía algo de color verde.","Fotografía algo que quieras cuidar.","Fotografía una sombra.","Fotografía algo que estés dejando para después.","Fotografía algo que te haga sentir en casa.","Fotografía algo gastado que todavía sirve.","Fotografía lo que ves desde donde estás ahora.","Fotografía algo que te dé energía.","Fotografía algo que te gustaría aprender a hacer.","Fotografía algo que huela rico.","Fotografía un detalle del cielo.","Fotografía algo que agradeces hoy.","Fotografía algo que se repite.","Fotografía algo en movimiento.","Fotografía algo que te cueste soltar.","Fotografía el objeto más antiguo que tengas a mano.","Fotografía algo que te haga reír.","Fotografía el silencio."];
+const TH=[["rocio","Rocío","#edf2ec","#3f6f4e"],["bosque","Bosque","#15221b","#a3cc7e"],["atardecer","Atardecer","#2a1838","#f4b942"]];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+let entries=[],db=null,mem=false,view="hoy",photo=null;
+
+function open(){return new Promise((ok,no)=>{const r=indexedDB.open("diario-presente",1);r.onupgradeneeded=()=>r.result.createObjectStore("e",{keyPath:"id"});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+function tx(mode,f){return new Promise((ok,no)=>{const t=db.transaction("e",mode),r=f(t.objectStore("e"));t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)})}
+async function load(){try{db=await open();entries=(await tx("readonly",s=>s.getAll()))||[]}catch(e){mem=true}entries.sort((a,b)=>b.ts-a.ts)}
+
+function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem("dp-theme",t)}catch(e){}document.querySelectorAll(".dot").forEach(b=>b.classList.toggle("on",b.dataset.t===t))}
+function initTheme(){let t=null;try{t=localStorage.getItem("dp-theme")}catch(e){}
+  if(!TH.some(x=>x[0]===t))t=matchMedia("(prefers-color-scheme:dark)").matches?"bosque":"rocio";
+  $("#dots").innerHTML=TH.map(x=>`<button class="dot" data-t="${x[0]}" title="${x[1]}" aria-label="Tema ${x[1]}" style="background:linear-gradient(135deg,${x[2]} 50%,${x[3]} 50%)"></button>`).join("");
+  document.querySelectorAll(".dot").forEach(b=>b.onclick=()=>setTheme(b.dataset.t));setTheme(t)}
+
+function streak(){const s=new Set(entries.map(e=>e.day));const d=new Date();if(!s.has(key(d)))d.setDate(d.getDate()-1);let n=0;while(s.has(key(d))){n++;d.setDate(d.getDate()-1)}return n}
+function todayChallenge(){const n=new Date();return CH[Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5)%CH.length]}
+const fmt=ts=>new Date(ts).toLocaleString("es-CL",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"});
+
+function shrink(file){return new Promise((ok,no)=>{const fr=new FileReader();fr.onerror=no;fr.onload=()=>{const i=new Image();i.onerror=no;i.onload=()=>{const k=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.8))};i.src=fr.result};fr.readAsDataURL(file)})}
+
+function render(){
+  const n=streak();$("#streak").textContent=n?`🔥 ${n} ${n===1?"día seguido":"días seguidos"}`:"Empieza hoy tu primera racha";
+  $("#warn").innerHTML=mem?`<div class="warn">Este navegador no permite guardar datos. Tus entradas se perderán al cerrar la página.</div>`:"";
+  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.v===view));
+  $("#hoy").hidden=view!=="hoy";$("#diario").hidden=view!=="diario";
+  view==="hoy"?hoy():diario();
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{view=b.dataset.v;render()});
+
+function hoy(){
+  const t=key(new Date()),e=entries.find(x=>x.day===t),h=$("#hoy");
+  const head=`<p class="date">${new Date().toLocaleDateString("es-CL",{weekday:"long",day:"numeric",month:"long"})}</p><h2 class="reto">${esc(todayChallenge())}</h2>`;
+  if(e){h.innerHTML=head+`<div class="card"><img class="big" src="${e.photo}" alt="">${e.text?`<p class="nota">${esc(e.text)}</p>`:""}<p class="mute">${fmt(e.ts)}</p><button class="btn sm" id="gd">Guardar como imagen</button></div><p class="mute">Listo por hoy. Mañana habrá un reto nuevo.</p>`;$("#gd").onclick=()=>exportar(e);return}
+  photo=null;
+  h.innerHTML=head+`<div class="two"><label class="btn ghost" for="fc">📷 Tomar foto</label><label class="btn ghost" for="f">🖼️ Galería</label></div><input id="fc" type="file" accept="image/*" capture="environment" hidden><input id="f" type="file" accept="image/*" hidden><div class="prev" id="pv"></div>
+  <textarea id="tx" rows="4" placeholder="¿Quieres escribir algo sobre esta foto? (opcional)"></textarea>
+  
+  <button class="btn" id="sv" disabled>Guardar en mi diario</button><p class="mute" id="ms"></p>`;
+  const pick=async ev=>{const f=ev.target.files[0];if(!f)return;$("#ms").textContent="Preparando la foto…";
+    try{photo=await shrink(f);$("#pv").innerHTML=`<img src="${photo}" alt="Vista previa">`;$("#sv").disabled=false;$("#ms").textContent=""}catch(x){$("#ms").textContent="No pude leer esa imagen. Prueba con otra foto."}};
+  $("#f").onchange=$("#fc").onchange=pick;$("#sv").onclick=save;
+}
+
+async function save(){
+  const b=$("#sv");b.disabled=true;const n=new Date(),e={id:n.getTime(),day:key(n),ts:n.getTime(),ch:todayChallenge(),text:$("#tx").value.trim(),photo};
+  entries.unshift(e);
+  if(!mem){try{await tx("readwrite",s=>s.put(e))}catch(x){mem=true}}
+  render();
+}
+
+function diario(){
+  const d=$("#diario");
+  if(!entries.length){d.innerHTML=`<p class="date">Tu diario está vacío.</p><p>Cuando guardes tu primera foto del día, aparecerá aquí.</p><button class="btn sm" id="go">Ir al reto de hoy</button>`;$("#go").onclick=()=>{view="hoy";render()};return}
+  d.innerHTML=`<p class="date">${entries.length} ${entries.length===1?"momento guardado":"momentos guardados"}</p><div class="grid">`+entries.map(e=>`<button class="tile" data-id="${e.id}"><img src="${e.photo}" alt=""><span>${new Date(e.ts).toLocaleDateString("es-CL",{day:"numeric",month:"short"})}</span></button>`).join("")+`</div>`;
+  d.querySelectorAll(".tile").forEach(t=>t.onclick=()=>detail(+t.dataset.id));
+}
+
+function detail(id){
+  const e=entries.find(x=>x.id===id);if(!e)return;
+  $("#sh").innerHTML=`<img class="big" src="${e.photo}" alt=""><h3>${esc(e.ch)}</h3>${e.text?`<p class="nota">${esc(e.text)}</p>`:""}<p class="mute">${fmt(e.ts)}</p><button class="btn" id="sa">Guardar como imagen</button><div class="row"><button class="btn ghost" id="del">Borrar</button><button class="btn ghost" id="cl">Cerrar</button></div>`;
+  $("#md").hidden=false;let ask=false;
+  $("#cl").onclick=()=>$("#md").hidden=true;$("#sa").onclick=()=>exportar(e);
+  $("#del").onclick=async()=>{if(!ask){ask=true;$("#del").textContent="Toca otra vez para borrar";return}
+    entries=entries.filter(x=>x.id!==id);if(!mem){try{await tx("readwrite",s=>s.delete(id))}catch(x){}}
+    $("#md").hidden=true;render()};
+}
+$("#md").onclick=ev=>{if(ev.target.id==="md")$("#md").hidden=true};
+
+let dl;
+async function getDl(){if(dl===undefined){dl={save:async({filename,data})=>{
+  const f=new File([data],filename,{type:"image/jpeg"});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return{status:"saved"}}catch(x){if(x&&x.name==="AbortError")throw{code:"declined"}}}
+  const u=URL.createObjectURL(data),a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return{status:"saved"}}}}return dl}
+function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,3800)}
+function wrap(c,txt,w){const out=[];txt.split("\n").forEach(p=>{let l="";p.split(" ").forEach(wd=>{const t=l?l+" "+wd:wd;if(l&&c.measureText(t).width>w){out.push(l);l=wd}else l=t});out.push(l)});return out}
+async function exportar(e){
+  const d=await getDl();if(!d){toast("Guardar no está disponible aquí. Prueba abriendo la página en tu navegador.");return}
+  try{
+    try{await Promise.all([document.fonts.load('40px "Young Serif"'),document.fonts.load('500 40px Caveat'),document.fonts.load('30px Figtree')])}catch(x){}
+    const cs=getComputedStyle(document.documentElement),V=n=>cs.getPropertyValue(n).trim();
+    const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=e.photo});
+    const W=1080,M=70,IW=W-2*M,IH=Math.round(IW*img.height/img.width);
+    const FT='46px "Young Serif",Georgia,serif',FN='500 52px Caveat,"Segoe Print",cursive';
+    const m=document.createElement("canvas").getContext("2d");
+    m.font=FT;const t1=wrap(m,e.ch,IW);m.font=FN;const t2=e.text?wrap(m,e.text,IW):[];
+    const H=M+IH+44+t1.length*60+(t2.length?18+t2.length*64:0)+36+40+40+M;
+    const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+    x.fillStyle=V("--bg");x.fillRect(0,0,W,H);
+    x.save();x.beginPath();if(x.roundRect)x.roundRect(M,M,IW,IH,30);else x.rect(M,M,IW,IH);x.clip();x.drawImage(img,M,M,IW,IH);x.restore();
+    x.textBaseline="top";let y=M+IH+44;
+    x.fillStyle=V("--ink");x.font=FT;t1.forEach(l=>{x.fillText(l,M,y);y+=60});
+    if(t2.length){y+=18;x.font=FN;t2.forEach(l=>{x.fillText(l,M,y);y+=64})}
+    y+=36;x.fillStyle=V("--mute");x.font='30px Figtree,system-ui,sans-serif';x.fillText(fmt(e.ts),M,y);
+    y+=40;x.fillStyle=V("--acc");x.font='32px "Young Serif",Georgia,serif';x.fillText("Diario presente",M,y);
+    const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.92));
+    await d.save({filename:"diario-presente-"+e.day+".jpg",data:blob});toast("Imagen guardada ✓");
+  }catch(err){if(err&&err.code=="declined")return;toast(err&&err.code=="host_unavailable"?"Esta app no puede guardar archivos. Abre la página en tu navegador.":"No se pudo guardar la imagen. Inténtalo otra vez.")}
+}
+initTheme();load().then(render);
+</script>
+</body>
+</html>
