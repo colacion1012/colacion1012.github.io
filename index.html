@@ -6,52 +6,67 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Figtree:wght@400;600&family=Young+Serif&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Edu+AU+VIC+WA+NT+Hand:wght@400..700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#edf2ec;--card:#fafcf8;--ink:#22302a;--mute:#5f7266;--acc:#3f6f4e;--on:#fff;--line:#d3ddd2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-:root[data-theme=bosque]{--bg:#15221b;--card:#1e3126;--ink:#e4eede;--mute:#9bb3a0;--acc:#a3cc7e;--on:#12200f;--line:#2d4536;color-scheme:dark}
-:root[data-theme=atardecer]{--bg:#2a1838;--card:#3a2451;--ink:#fbeedd;--mute:#cdb2c8;--acc:#f4b942;--on:#2a1838;--line:#52386e;color-scheme:dark}
-@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#15221b;--card:#1e3126;--ink:#e4eede;--mute:#9bb3a0;--acc:#a3cc7e;--on:#12200f;--line:#2d4536;color-scheme:dark}}
+:root{--f:"Edu AU VIC WA NT Hand","Edu VIC WA NT Hand","Segoe Print",system-ui,sans-serif;--bg:#A3DC9A;--card:#DEE791;--ink:#595742;--cink:#66644C;--acc:#FFD6BA;--on:#111111;--line:#8DB480;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=otono]{--bg:#8A8635;--card:#AA2B1D;--ink:#2F1407;--cink:#EFCBB9;--acc:#F3CF7A;--on:#111111;--line:#6F6427;color-scheme:light}
+:root[data-theme=primavera]{--bg:#A3DC9A;--card:#DEE791;--ink:#595742;--cink:#66644C;--acc:#FFD6BA;--on:#111111;--line:#8DB480;color-scheme:light}
+:root[data-theme=verano]{--bg:#E65747;--card:#F5C46B;--ink:#201F13;--cink:#5C5737;--acc:#90DCCA;--on:#111111;--line:#AB4638;color-scheme:light}
+:root[data-theme=invierno]{--bg:#0B0909;--card:#2E4540;--ink:#448478;--cink:#8CB3AC;--acc:#B5B9F0;--on:#111111;--line:#1C2E2A;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0B0909;--card:#2E4540;--ink:#448478;--cink:#8CB3AC;--acc:#B5B9F0;--on:#111111;--line:#1C2E2A;color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--f)}
 .app{max-width:520px;margin:0 auto;padding:16px 18px 96px}
 header{display:flex;align-items:center;justify-content:space-between;gap:10px}
-h1{font:400 25px/1.1 "Young Serif",Georgia,serif;margin:0}
+h1{font:700 27px/1.1 var(--f);margin:0}
 .dots{display:flex;gap:8px}
 .dot{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);padding:0;cursor:pointer}
 .dot.on{border-color:var(--ink)}
-.chip{font-size:14px;color:var(--mute);margin:6px 0 0}
-.date{color:var(--mute);margin:22px 0 6px;text-transform:capitalize}
-.reto{font:400 29px/1.2 "Young Serif",Georgia,serif;margin:0 0 20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
-.btn{display:block;width:100%;text-align:center;border:0;border-radius:14px;padding:14px;font:600 16px Figtree,system-ui,sans-serif;background:var(--acc);color:var(--on);cursor:pointer}
+.chip{font-size:15px;opacity:.85;margin:6px 0 0}
+.date{opacity:.85;margin:22px 0 6px;text-transform:capitalize}
+.reto{font:600 31px/1.2 var(--f);margin:0 0 20px}
+.card{background:var(--card);color:var(--cink);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.btn{display:block;width:100%;text-align:center;border:0;border-radius:14px;padding:14px;font:600 18px var(--f);background:var(--acc);color:var(--on);cursor:pointer}
 .btn[disabled]{opacity:.45;cursor:default}
-.btn.ghost{background:transparent;color:var(--ink);border:1.5px dashed var(--mute)}
+.btn.ghost{background:transparent;color:inherit;border:1.5px dashed currentColor}
 .btn.sm{display:inline-block;width:auto;padding:10px 16px;font-size:15px}
-textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:12px;font:500 22px/1.3 Caveat,"Segoe Print",cursive;resize:vertical;margin:12px 0 6px}
+textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:12px;font:400 19px/1.35 var(--f);resize:vertical;margin:12px 0 6px}
 .chk{display:flex;gap:8px;align-items:center;margin:8px 0 14px;color:var(--mute)}
 .prev{margin-top:12px}
 .prev img,.big{width:100%;border-radius:14px;display:block;max-height:420px;object-fit:cover}
-.mute{color:var(--mute);font-size:14px;margin:6px 0 0}
-.nota{font:500 22px/1.3 Caveat,"Segoe Print",cursive;margin:12px 0 4px;white-space:pre-wrap}
+.mute{opacity:.85;font-size:15px;margin:6px 0 0}
+.nota{font:400 20px/1.35 var(--f);margin:12px 0 4px;white-space:pre-wrap}
 .two{display:flex;gap:10px}.two .btn{flex:1;padding:14px 8px}
 .card .btn.sm{margin-top:12px}.sheet>.btn{margin-top:12px}
+.welcome{position:fixed;inset:0;z-index:50;background:var(--bg);color:var(--ink);overflow:auto;display:flex;padding:calc(36px + env(safe-area-inset-top,0px)) 24px calc(36px + env(safe-area-inset-bottom,0px))}
+.welcome[hidden]{display:none}
+.wbox{max-width:520px;margin:auto;font-size:20px}
+.wbox h2{font:700 31px/1.2 var(--f);margin:0 0 20px}
+.wbox p{margin:0 0 14px;opacity:0;animation:fin .9s ease forwards}
+.wbox .btn{opacity:0;animation:fin .9s ease forwards;margin-top:24px}
+@keyframes fin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.welcome.out{animation:away 1.5s ease-in forwards;pointer-events:none}
+@keyframes away{to{transform:translateY(-110%);opacity:0}}
+.spark{position:fixed;z-index:49;pointer-events:none;color:var(--acc);text-shadow:0 0 8px var(--acc);animation:sp var(--d) ease-out forwards}
+@keyframes sp{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-90px) scale(.3) rotate(90deg)}}
+@media (prefers-reduced-motion:reduce){.wbox p,.wbox .btn{animation:none;opacity:1}.welcome.out{animation:none;display:none}.spark{display:none}}
+.again{text-align:center;margin-top:24px}.lnk{background:none;border:0;color:inherit;opacity:.8;font:inherit;text-decoration:underline;cursor:pointer;padding:8px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:14px;z-index:30;max-width:90%;text-align:center}
 .toast[hidden]{display:none}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tile{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card);padding:0;cursor:pointer}
 .tile img{width:100%;height:100%;object-fit:cover;display:block}
 .tile span{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;font-size:13px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6));text-align:left}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-.tab{flex:1;border:0;background:none;color:var(--mute);padding:14px 0;font:600 15px Figtree,system-ui,sans-serif;cursor:pointer}
-.tab.on{color:var(--acc)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);color:var(--cink);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tab{flex:1;border:0;background:none;color:inherit;opacity:.7;padding:14px 0;font:600 17px var(--f);cursor:pointer;border-bottom:3px solid transparent}
+.tab.on{opacity:1;border-bottom-color:var(--acc)}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;z-index:20}
 .modal[hidden]{display:none}
-.sheet{background:var(--card);width:100%;max-width:520px;max-height:92%;overflow:auto;border-radius:22px 22px 0 0;padding:16px 18px calc(20px + env(safe-area-inset-bottom,0px))}
-.sheet h3{font:400 19px/1.25 "Young Serif",Georgia,serif;margin:12px 0 6px}
+.sheet{background:var(--card);color:var(--cink);width:100%;max-width:520px;max-height:92%;overflow:auto;border-radius:22px 22px 0 0;padding:16px 18px calc(20px + env(safe-area-inset-bottom,0px))}
+.sheet h3{font:600 21px/1.25 var(--f);margin:12px 0 6px}
 .row{display:flex;gap:10px;margin-top:14px}
 .row .btn{flex:1}
-.warn{background:var(--card);border:1px solid var(--acc);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:14px}
+.warn{background:var(--card);color:var(--cink);border:1px solid var(--acc);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:14px}
 @media (prefers-reduced-motion:no-preference){.sheet{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:0}}}
 </style>
 </head>
@@ -62,13 +77,15 @@ nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);b
   <div id="warn"></div>
   <main id="hoy"></main>
   <main id="diario" hidden></main>
+  <p class="again" id="vwp" hidden><button class="lnk" id="vw">Ver mensaje de bienvenida</button></p>
 </div>
 <nav><button class="tab" data-v="hoy">Hoy</button><button class="tab" data-v="diario">Mi diario</button></nav>
+<div class="welcome" id="wl" hidden><div class="wbox" id="wb"></div></div>
 <div class="toast" id="toast" hidden></div>
 <div class="modal" id="md" hidden><div class="sheet" id="sh"></div></div>
 <script>
-const CH=["Fotografía algo que te haga feliz.","Fotografía algo sin lo que no podrías vivir.","Fotografía algo que, si desapareciera, no extrañarías.","Fotografía una luz que te guste.","Fotografía algo que haces todos los días sin pensar.","Fotografía algo que lleve mucho tiempo ahí y nunca notaste.","Fotografía un rincón que te dé calma.","Fotografía algo que te recuerde a alguien.","Fotografía algo pequeño que casi nadie mira.","Fotografía algo que te inquiete un poco.","Fotografía algo que cambió desde que llegaste.","Fotografía tus manos haciendo algo.","Fotografía algo de color verde.","Fotografía algo que quieras cuidar.","Fotografía una sombra.","Fotografía algo que estés dejando para después.","Fotografía algo que te haga sentir en casa.","Fotografía algo gastado que todavía sirve.","Fotografía lo que ves desde donde estás ahora.","Fotografía algo que te dé energía.","Fotografía algo que te gustaría aprender a hacer.","Fotografía algo que huela rico.","Fotografía un detalle del cielo.","Fotografía algo que agradeces hoy.","Fotografía algo que se repite.","Fotografía algo en movimiento.","Fotografía algo que te cueste soltar.","Fotografía el objeto más antiguo que tengas a mano.","Fotografía algo que te haga reír.","Fotografía el silencio."];
-const TH=[["rocio","Rocío","#edf2ec","#3f6f4e"],["bosque","Bosque","#15221b","#a3cc7e"],["atardecer","Atardecer","#2a1838","#f4b942"]];
+const CH=["Fotografía algo de color rojo", "Fotografía algo indispensable en tu día a día", "Fotografía algo que dé sombra", "Fotografía algo que te haga feliz", "Fotografía algo con una textura que quieras tocar", "Fotografía algo que uses sin pensar", "Fotografía algo que brille", "Fotografía algo que si desaparece no extrañarías", "Fotografía algo que se refleje", "Fotografía algo que te dé calma", "Fotografía algo que esté roto", "Fotografía algo de alguien que quieres", "Fotografía algo que se mueva", "Fotografía algo que te ponga triste", "Fotografía algo que nadie nota pero está ahí", "Fotografía algo que te dé calor", "Fotografía algo que te dé rabia", "Fotografía algo que se esté gastando", "Fotografía algo que te recuerde a una persona", "Fotografía algo pequeño que sea importante", "Fotografía algo que dure más que tú", "Fotografía algo que solo tú ves así", "Fotografía algo de color azul", "Fotografía algo que alguien dejó", "Fotografía algo que te dé hambre", "Fotografía algo que cambió desde el año pasado", "Fotografía algo que haga ruido", "Fotografía algo que te dé orgullo", "Fotografía algo que te dé vergüenza", "Fotografía algo que quieras recordar"];
+const TH=[["otono", "Otoño", "#8A8635", "#F3CF7A"], ["primavera", "Primavera", "#A3DC9A", "#FFD6BA"], ["verano", "Verano", "#E65747", "#90DCCA"], ["invierno", "Invierno", "#0B0909", "#B5B9F0"]];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
@@ -80,12 +97,16 @@ async function load(){try{db=await open();entries=(await tx("readonly",s=>s.getA
 
 function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem("dp-theme",t)}catch(e){}document.querySelectorAll(".dot").forEach(b=>b.classList.toggle("on",b.dataset.t===t))}
 function initTheme(){let t=null;try{t=localStorage.getItem("dp-theme")}catch(e){}
-  if(!TH.some(x=>x[0]===t))t=matchMedia("(prefers-color-scheme:dark)").matches?"bosque":"rocio";
+  if(!TH.some(x=>x[0]===t))t=matchMedia("(prefers-color-scheme:dark)").matches?"invierno":"primavera";
   $("#dots").innerHTML=TH.map(x=>`<button class="dot" data-t="${x[0]}" title="${x[1]}" aria-label="Tema ${x[1]}" style="background:linear-gradient(135deg,${x[2]} 50%,${x[3]} 50%)"></button>`).join("");
   document.querySelectorAll(".dot").forEach(b=>b.onclick=()=>setTheme(b.dataset.t));setTheme(t)}
 
 function streak(){const s=new Set(entries.map(e=>e.day));const d=new Date();if(!s.has(key(d)))d.setDate(d.getDate()-1);let n=0;while(s.has(key(d))){n++;d.setDate(d.getDate()-1)}return n}
-function todayChallenge(){const n=new Date();return CH[Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5)%CH.length]}
+function dn(k){const p=k.split("-").map(Number);return Math.floor(Date.UTC(p[0],p[1]-1,p[2])/864e5)}
+function startDay(){let v=null;try{v=localStorage.getItem("dp-start")}catch(e){}
+  if(!v){const ds=entries.map(e=>e.day).sort();v=ds[0]||key(new Date());try{localStorage.setItem("dp-start",v)}catch(e){}}return v}
+function chIndex(){const n=dn(key(new Date()))-dn(startDay());return((n%CH.length)+CH.length)%CH.length}
+function todayChallenge(){return CH[chIndex()]}
 const fmt=ts=>new Date(ts).toLocaleString("es-CL",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"});
 
 function shrink(file){return new Promise((ok,no)=>{const fr=new FileReader();fr.onerror=no;fr.onload=()=>{const i=new Image();i.onerror=no;i.onload=()=>{const k=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.8))};i.src=fr.result};fr.readAsDataURL(file)})}
@@ -94,14 +115,14 @@ function render(){
   const n=streak();$("#streak").textContent=n?`🔥 ${n} ${n===1?"día seguido":"días seguidos"}`:"Empieza hoy tu primera racha";
   $("#warn").innerHTML=mem?`<div class="warn">Este navegador no permite guardar datos. Tus entradas se perderán al cerrar la página.</div>`:"";
   document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.v===view));
-  $("#hoy").hidden=view!=="hoy";$("#diario").hidden=view!=="diario";
+  $("#hoy").hidden=view!=="hoy";$("#diario").hidden=view!=="diario";$("#vwp").hidden=view!=="diario";
   view==="hoy"?hoy():diario();
 }
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{view=b.dataset.v;render()});
 
 function hoy(){
   const t=key(new Date()),e=entries.find(x=>x.day===t),h=$("#hoy");
-  const head=`<p class="date">${new Date().toLocaleDateString("es-CL",{weekday:"long",day:"numeric",month:"long"})}</p><h2 class="reto">${esc(todayChallenge())}</h2>`;
+  const head=`<p class="date">Día ${chIndex()+1} · ${new Date().toLocaleDateString("es-CL",{weekday:"long",day:"numeric",month:"long"})}</p><h2 class="reto">${esc(todayChallenge())}</h2>`;
   if(e){h.innerHTML=head+`<div class="card"><img class="big" src="${e.photo}" alt="">${e.text?`<p class="nota">${esc(e.text)}</p>`:""}<p class="mute">${fmt(e.ts)}</p><button class="btn sm" id="gd">Guardar como imagen</button></div><p class="mute">Listo por hoy. Mañana habrá un reto nuevo.</p>`;$("#gd").onclick=()=>exportar(e);return}
   photo=null;
   h.innerHTML=head+`<div class="two"><label class="btn ghost" for="fc">📷 Tomar foto</label><label class="btn ghost" for="f">🖼️ Galería</label></div><input id="fc" type="file" accept="image/*" capture="environment" hidden><input id="f" type="file" accept="image/*" hidden><div class="prev" id="pv"></div>
@@ -148,11 +169,11 @@ function wrap(c,txt,w){const out=[];txt.split("\n").forEach(p=>{let l="";p.split
 async function exportar(e){
   const d=await getDl();if(!d){toast("Guardar no está disponible aquí. Prueba abriendo la página en tu navegador.");return}
   try{
-    try{await Promise.all([document.fonts.load('40px "Young Serif"'),document.fonts.load('500 40px Caveat'),document.fonts.load('30px Figtree')])}catch(x){}
+    try{await Promise.all([document.fonts.load('600 40px "Edu AU VIC WA NT Hand"'),document.fonts.load('400 40px "Edu AU VIC WA NT Hand"')])}catch(x){}
     const cs=getComputedStyle(document.documentElement),V=n=>cs.getPropertyValue(n).trim();
     const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=e.photo});
     const W=1080,M=70,IW=W-2*M,IH=Math.round(IW*img.height/img.width);
-    const FT='46px "Young Serif",Georgia,serif',FN='500 52px Caveat,"Segoe Print",cursive';
+    const FT='600 46px "Edu AU VIC WA NT Hand","Segoe Print",sans-serif',FN='400 48px "Edu AU VIC WA NT Hand","Segoe Print",sans-serif';
     const m=document.createElement("canvas").getContext("2d");
     m.font=FT;const t1=wrap(m,e.ch,IW);m.font=FN;const t2=e.text?wrap(m,e.text,IW):[];
     const H=M+IH+44+t1.length*60+(t2.length?18+t2.length*64:0)+36+40+40+M;
@@ -162,13 +183,30 @@ async function exportar(e){
     x.textBaseline="top";let y=M+IH+44;
     x.fillStyle=V("--ink");x.font=FT;t1.forEach(l=>{x.fillText(l,M,y);y+=60});
     if(t2.length){y+=18;x.font=FN;t2.forEach(l=>{x.fillText(l,M,y);y+=64})}
-    y+=36;x.fillStyle=V("--mute");x.font='30px Figtree,system-ui,sans-serif';x.fillText(fmt(e.ts),M,y);
-    y+=40;x.fillStyle=V("--acc");x.font='32px "Young Serif",Georgia,serif';x.fillText("Diario presente",M,y);
+    y+=36;x.globalAlpha=.85;x.fillStyle=V("--ink");x.font='400 32px "Edu AU VIC WA NT Hand","Segoe Print",sans-serif';x.fillText(fmt(e.ts),M,y);x.globalAlpha=1;
+    y+=40;x.fillStyle=V("--ink");x.font='700 34px "Edu AU VIC WA NT Hand","Segoe Print",sans-serif';x.fillText("Diario presente",M,y);x.fillStyle=V("--acc");x.fillRect(M,y+48,120,6);
     const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.92));
     await d.save({filename:"diario-presente-"+e.day+".jpg",data:blob});toast("Imagen guardada ✓");
   }catch(err){if(err&&err.code=="declined")return;toast(err&&err.code=="host_unavailable"?"Esta app no puede guardar archivos. Abre la página en tu navegador.":"No se pudo guardar la imagen. Inténtalo otra vez.")}
 }
-initTheme();load().then(render);
+const WT="Todo lo que importa está delante de ti. Casi nunca lo miras.";
+const WP=["Hay cosas que sostienen tu día y ni las ves: el vaso que siempre está en el mismo lugar, la silla donde te sientas sin pensar, la luz que entra a la misma hora. Hay otras que te mueven por dentro y pasan sin nombre: algo que te hace feliz y no te detuviste a notar, algo que te entristece y prefieres no ver, algo que si desapareciera no extrañarías.", "<strong>Diario Presente</strong> es un espacio para detenerte. Un reto al día, uno solo. A veces te pedirá mirar hacia afuera —un color, una sombra, una textura— y a veces te pedirá mirar hacia adentro. Los dos ejercicios son el mismo: aprender a ver.", "Tómale una foto. Escribe lo que te nazca. Guárdalo.", "Te recomiendo crear una alarma o recordatorio diario porque aún yo no puedo hacerlo.", "Con el tiempo, esas pequeñas cosas que antes pasaban desapercibidas empezarán a quedarse contigo. Y un día, al volver a tus notas, vas a ver todo lo que ya no se te escapa.", "Gracias por estar aquí. Gracias por regalarte este momento.", "<strong>Bienvenidx a tu diario presente.</strong>"];
+function showWelcome(force){
+  if(!force){let v=null;try{v=localStorage.getItem("dp-welcome")}catch(e){}if(v)return;try{localStorage.setItem("dp-welcome","1")}catch(e){}}
+  const w=$("#wl"),b=$("#wb");w.classList.remove("out");
+  b.innerHTML="<h2>"+WT+"</h2>"+WP.map((t,i)=>'<p style="animation-delay:'+(.5+i*.6)+'s">'+t+"</p>").join("")+'<button class="btn" id="wgo" style="animation-delay:'+(.5+WP.length*.6)+'s">Comenzar</button>';
+  w.hidden=false;w.scrollTop=0;
+  $("#wgo").onclick=()=>{
+    w.classList.add("out");const t0=performance.now();
+    const iv=setInterval(()=>{const r=w.getBoundingClientRect();
+      for(let k=0;k<2;k++){const el=document.createElement("span");el.className="spark";el.textContent="✦";
+        el.style.cssText="left:"+(Math.random()*96)+"vw;top:"+(r.bottom-10)+"px;font-size:"+(10+Math.random()*16)+"px;--d:"+(1.1+Math.random()*1.2)+"s";
+        document.body.appendChild(el);setTimeout(()=>el.remove(),2600)}
+      if(performance.now()-t0>1400)clearInterval(iv)},45);
+    setTimeout(()=>{w.hidden=true;w.classList.remove("out")},1550)};
+}
+$("#vw").onclick=()=>showWelcome(true);
+initTheme();load().then(()=>{render();showWelcome(false)});
 </script>
 </body>
 </html>
